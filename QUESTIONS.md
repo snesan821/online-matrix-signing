@@ -1,0 +1,21 @@
+# Questions and priority
+
+Page numbers count PDF pages. The search and comparison were made on 27 December 2026.
+
+| Question | Verdict |
+|---|---|
+| [Antoine Maillard, 13 October 2025, v3, Open Question 1.4, p. 12](https://arxiv.org/pdf/2410.17887v3#page=12) | **Settled earlier.** The printed question asks for a polynomial-time signing at $n=\Theta(d^2)$ with high probability, operator norm at most $\kappa\sqrt n$ “for some κ < 2”. There is no arrival constraint, prefix test or optimization over online rules. [August Y. Chen and Ahmed El Alaoui, 3 November 2026, v2, pp. 6–8](https://arxiv.org/pdf/2609.11836v2#page=6) explicitly answer it. Their ratio is twice ours. |
+| Is Frobenius-greedy understood? | **Settled earlier.** [Eren C. Kızıldağ and Shuangping Li, 1 October 2026, v1, pp. 14–15](https://arxiv.org/pdf/2610.01591v1#page=15) give its exact terminal curve. [Definition 2.9 and Theorem 2.10, p. 17](https://arxiv.org/pdf/2610.01591v1#page=17) cover all online rules. The [proof, pp. 43–44](https://arxiv.org/pdf/2610.01591v1#page=43) sets the density coefficient to $1/(10e)$. Its exponent is at most $(4ea\kappa^2-1/2)\log 2$ per $d^2$. The theorem matches the order of the greedy coefficient $\pi/4$. |
+| Does the vector result imply the matrix answer by changing coordinates? | **Settled, no.** [Christian Fiedler, Joe Jackson, Daniel Lacker and Jonathan Niles-Weed, 13 May 2026, pp. 3–4, 7](https://arxiv.org/pdf/2605.14149#page=3) study the expected terminal coordinate maximum. They already give an exact control limit and the Gaussian projection idea. [Jo and Lee, 8 September 2026](https://arxiv.org/abs/2610.00103) give vector universality and probability thresholds. The Frobenius isometry sends the noise to independent coordinates, but the operator ball has infinitely many extreme points for dimension at least two, including all reflections. A finite cube has finitely many. Diagonalization changes with the past, and the off-diagonal increments affect the eigenvalues. |
+| First solution of the offline problem or exact general offline curve? | **Dropped.** The first claim is false. The second does not follow from a bound for adapted decisions. |
+| Extensions to other ensembles? | **Dropped from this paper.** The Gaussian rotation and exact coupling require separate replacements. |
+| Optimal endpoint at each fixed positive ratio, allowing every randomized online rule? | **Settled by hand.** Theorem 1 of the [paper](paper.pdf) gives the supremum of finite programs and an approximation error, with exponentially small success below it. |
+| Optimal maximum over all partial sums? | **Settled by hand.** Theorem 1 with the maximum over game rounds. Section 4 controls all the intermediate inputs inside each block. |
+| Are the two thresholds always equal? | **Settled, no.** Strict separation for every ratio at least 1 by Theorem 3, including both overlap comparisons at 23/20. |
+| Does greedy optimize either objective in general? | **Settled, no.** The terminal comparison is strict for ratios at least 0.40, the peak comparison for ratios at least 0.58. These are sufficient ranges. |
+| Limiting constants for long streams? | **Settled.** With dimension first, the peak tends to $\pi^{3/2}/(4\sqrt 3)$. The endpoint has an effective variational value in [0.739230, 0.744629], also for every divergent ratio sequence. |
+| Is there an online versus offline gap? | **Settled at sufficiently large fixed ratios.** Chen and El Alaoui's offline upper bound tends to zero in these units. A gap at each ratio is unchecked. |
+| Does the separation hold for every smaller positive ratio? | **Tried.** The certificates used for the two comparisons leave the full range below 1 open. No assertion that 1 is the first separation. |
+| Elementary formula for the endpoint limit? | **Tried.** The two-sided variational and numerical bounds do not identify an elementary value. |
+| Probability at the exact boundary? | **Dropped.** Both sides of the proof use fixed slack before taking the dimension limit. |
+| Peak for every simultaneous divergent sequence? | **Dropped.** The peak upper proof uses a fixed number of blocks for each fixed ratio. Uniform control of exponentially many arrivals would require additional hypotheses. |

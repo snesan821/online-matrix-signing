@@ -1,0 +1,583 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=0.9in,vmargin=0.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\mathrm d}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\title{Exact online thresholds for signing Gaussian matrices}
+\author{Sri Nesan}
+\date{27 December 2026}
+\hypersetup{pdfauthor={Sri Nesan},pdftitle={Exact online thresholds for signing Gaussian matrices}}
+\begin{document}
+\vspace*{-4.5em}
+{\let\newpage\relax\maketitle}
+\vspace{-1.5em}
+\begin{abstract}
+Independent real symmetric Gaussian matrices arrive one at a time. Each must receive a sign before the next arrives. How small can one make the operator norm of the signed sum? What if the same bound must hold after every arrival? We determine both thresholds when the number of arrivals divided by the square of the dimension tends to any positive constant. Each answer is the supremum of finite convex programs with an explicit approximation error. The programs alternate repulsion of ordered points with a bounded displacement. A Gaussian rotation bounds what any online rule can do in one block. A rule that pays for the previous block's displacement in the next block attains the limit. The two answers differ for every ratio at least one. As the ratio grows, the peak threshold tends to $\pi^{3/2}/(4\sqrt3)$ and the terminal threshold tends to a limit between $0.739230$ and $0.744629$, in units of the dimension.
+\end{abstract}
+
+\section{Two questions about the same stream}
+
+Suppose there are exactly $d^2$ arrivals. With probability tending to one we can finish below $0.730d$. If we insist on staying below $0.736d$ all the way, the probability of success tends to zero, even for the best online rule. Requiring control at every step therefore increases the necessary radius.
+
+Let $W_1,\ldots,W_n$ be independent matrices of size $d$ from the Gaussian orthogonal ensemble (GOE). The entries on and above the diagonal are independent centered real Gaussians of variance $(1+\delta_{ij})/d$. The rule knows $d,n$. For each $k$, the sign $\sigma_k\in\{-1,1\}$ is measurable with respect to $W_1,\ldots,W_k$ and an independent random seed. Put
+\[
+ X_k=d^{-1}\sum_{i=1}^k \sigma_i W_i,\qquad
+ R_{\rm end}=\|X_n\|_{\op},\qquad R_{\rm peak}=\max_{k\le n}\|X_k\|_{\op}.
+\]
+The operator norm is the largest absolute eigenvalue. We take $n/d^2\to a\in(0,\infty)$ as $d\to\infty$. A threshold $C$ means that below $C$ the probability of success tends to zero uniformly over online rules, and above $C$ some deterministic online rule succeeds with probability tending to one. Success at radius $r$ means that the selected cost is at most $r$. We leave equality open.
+
+\paragraph{The deterministic problem.}
+Use increasing lists, allowing ties. For lists of length $m$ write
+$\ip p x=m^{-1}\sum_i p_i x_i$ and $|x|^2=\ip x x$. Let $D_t(x)$ be the flow
+\begin{equation}\label{flow}
+ \dot x_i=H_i(x)=\frac1m\sum_{j\ne i}\frac1{x_i-x_j}.
+\end{equation}
+At ties use continuous extension, justified below. Fix $B=2/\sqrt\pi$, integers $m,K\ge1$ and $h=a/K$. Start at $y_0=0$. In each of $K$ rounds choose an increasing $y_j$ with
+\begin{equation}\label{move}
+               |D_h(y_{j-1})-y_j|\le Bh .
+\end{equation}
+Write $V(m,K)$ for the minimum of $\|y_K\|_\infty$ for end or of $\max_j\|y_j\|_\infty$ for peak. Use the same objective throughout each formula. Section~\ref{geometry} gives an equivalent convex program.
+
+\begin{theorem}\label{main}
+The online thresholds $E(a)$ for end and $P(a)$ for peak are given, respectively, by
+\begin{equation}\label{val}
+ C(a)=\sup_{m,K\ge1}V(m,K),\qquad
+ 0\le C(a)-V(m,K)\le
+ 2\sqrt a\,\min\{1,(B\sqrt{mh})^{-1}\}+6\sqrt h .
+\end{equation}
+At each fixed radius below threshold the success probability is at most $\exp(-c d^2)$ for some $c>0$ and all sufficiently large $d$.
+\end{theorem}
+
+The formula specifies a real number to arbitrary accuracy. The grids in the error bound can be very large. The numerical separation below uses direct certificates on both sides.
+
+\begin{theorem}\label{long}
+Both functions are nondecreasing. As $a\to\infty$,
+\[
+ P(a)\longrightarrow L=\frac{\pi^{3/2}}{4\sqrt3},\qquad
+ E(a)\longrightarrow E_\infty=\sup_{a>0}E(a).
+\]
+The endpoint threshold is $E_\infty$ also along every sequence $n/d^2\to\infty$. For the peak the displayed limit takes $d\to\infty$ first.
+\end{theorem}
+
+\begin{theorem}\label{numbers}
+For every $a\ge1$, $E(a)<P(a)$. The following intervals have rational endpoints rounded outwards. The last peak entry is exact.
+\end{theorem}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{r@{\qquad}cc}
+\hline
+Ratio $a$ & Terminal $E$ & Peak $P$\\ \hline
+$1$ & $[0.719531,\,0.729881]$ & $[0.736938,\,0.750162]$\\
+$23/20$ & $[0.726014,\,0.735411]$ & $[0.746707,\,0.774012]$\\
+$3/2$ & $[0.734014,\,0.744629]$ & $[0.759017,\,0.774012]$\\
+$2$ & $[0.737904,\,0.744629]$ & $[0.775595,\,0.788457]$\\
+$3$ & $[0.739230,\,0.744629]$ & $[0.782057,\,0.803719]$\\
+$\infty$ & $[0.739230,\,0.744629]$ & $\pi^{3/2}/(4\sqrt3)$\\ \hline
+\end{tabular}
+\end{center}
+
+\noindent
+Two comparisons suffice. On $[1,23/20]$ use $E(23/20)<P(1)$. From $23/20$ onwards use $E_\infty<P(23/20)$. Sections~\ref{uppercert} and~\ref{lowercert} prove the entries with the accompanying integer and rational computations. Theorems~\ref{main} and~\ref{long} are independent of those computations.
+
+\paragraph{Prior work and units.}
+All source pages below count PDF pages, including front matter. Maillard \cite[pp.~6, 12]{M} asks in Open Question 1.4 for a polynomial-time signing at $n=\Theta(d^2)$ with norm at most $\kappa\sqrt n$ for some $\kappa<2$ with high probability. The signs can use the whole input. Chen and El Alaoui \cite[pp.~6--8]{CE} explicitly answer that question. Their $\alpha$ equals $2a$. Their Theorem 3.3 gives an efficient offline endpoint of order at most $1/\sqrt{\log a}$ in our units at large $a$, giving a strict gap from online signing there. Earlier work of Kunisky and Zhang \cite{KZ} studied average-case matrix discrepancy and online signing.
+
+K{\i}z{\i}lda\u{g} and Li \cite[pp.~14--15, Theorems 2.6--2.7]{KL} determine the terminal curve for choosing the sign that minimizes the current Frobenius norm. In their units the cost is divided by $\sqrt n$. Multiplying by $\sqrt a$, the limit becomes
+\begin{equation}\label{greedy}
+ G(a)=\sqrt2\,r(2a),\qquad (r^2)'=1-\sqrt{8/\pi}\,r,\qquad r(0)=0 .
+\end{equation}
+It increases to $\sqrt\pi/2=0.886226\ldots$. Their Definition 2.9 and Theorem 2.10 on p.~17 concern the same online filtration and the terminal event. For small fixed $\kappa$, their proof on pp.~43--44 takes $a\le 1/(10e\kappa^2)$. The exponent per $d^2$ is at most $(4ea\kappa^2-1/2)\log 2$. Thus the explicit sufficient coefficients for failure of every rule and success of greedy differ by a factor $10e\pi/4$. Our small-margin coefficients are $E_\infty^2$ and $L^2=\pi^3/48$ (Section~\ref{infty}). Greedy is suboptimal for both objectives at large ratios since even its endpoint exceeds $L$.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1bp}
+\begin{picture}(408,158)
+\put(36,16){\special{pdf:content q
+ 0.87 G 0.45 w
+ 0 12 m 330 12 l 0 36 m 330 36 l 0 60 m 330 60 l
+ 0 84 m 330 84 l 0 108 m 330 108 l S
+ 0.77 0.88 0.97 rg 0.09 0.30 0.53 RG 0.9 w
+ 0 11.4372 m 24.75 19.2168 l 41.25 22.9128 l 82.5 28.8168 l
+ 123.75 31.884 l 165 33.4848 l 206.25 34.32 l 247.5 34.752 l
+ 288.75 34.9716 l 330 35.076 l 330 41.5548 l 24.75 41.5548 l
+ 24.75 30.4932 l 0 30.4932 l h B
+ 0.99 0.88 0.70 rg 0.65 0.30 0.04 RG
+ 0 32.3256 m 24.75 44.0484 l 41.25 50.1708 l 82.5 58.8204 l
+ 123.75 71.334 l 165 78.714 l 206.25 82.8876 l 247.5 85.11 l
+ 288.75 86.1564 l 330 86.4684 l 330 112.4628 l 206.25 112.4628 l
+ 206.25 94.1484 l 82.5 94.1484 l 82.5 76.8144 l 0 76.8144 l h B
+ 0.25 G 0.6 w 0 122 m 0 0 l 330 0 l S Q}}
+\small
+\put(36,149){\makebox(0,0)[l]{Operator norm divided by $d$}}
+\put(28,28){\makebox(0,0)[r]{$0.72$}}
+\put(28,52){\makebox(0,0)[r]{$0.74$}}
+\put(28,76){\makebox(0,0)[r]{$0.76$}}
+\put(28,100){\makebox(0,0)[r]{$0.78$}}
+\put(28,124){\makebox(0,0)[r]{$0.80$}}
+\put(36,5){\makebox(0,0){$1$}}
+\put(118.5,5){\makebox(0,0){$1.5$}}
+\put(201,5){\makebox(0,0){$2$}}
+\put(283.5,5){\makebox(0,0){$2.5$}}
+\put(366,5){\makebox(0,0){$3$}}
+\put(385,5){\makebox(0,0)[l]{$a$}}
+\put(294,114){\makebox(0,0){Peak}}
+\put(257,38){\makebox(0,0){Terminal}}
+\end{picture}
+\caption{Certified bands for the two curves. Upper steps use monotonicity. Each lower chord interpolates feasible durations of a single test. At a switch both tests certify the shared height. The table uses tighter upper bounds at some left endpoints.}
+\label{fig}
+\end{figure}
+
+\paragraph{Relation to vectors.}
+Fiedler, Jackson, Lacker and Niles-Weed \cite[pp.~3--4, 7]{F} already identify a limiting control value for the expected terminal coordinate maximum of Gaussian vectors. They describe the Euclidean drift budget and the signed Gaussian projection. Their Remark 7.3 on p.~74 treats a Euclidean objective, which under vectorization measures the Frobenius norm. Jo and Lee \cite{JL} give probability thresholds and universality for vectors. A Frobenius isometry gives independent coordinates for our noise but changes the objective. For example, the operator ball has infinitely many extreme points when $d\ge2$, including the symmetric orthogonal matrices, whereas a coordinate cube has finitely many. Indeed, a midpoint representing an orthogonal matrix by contractions must agree in each unit direction by strict convexity of the Euclidean ball. In a moving eigenbasis the off-diagonal noise creates the drift~\eqref{flow}. We must also exclude a single outlying eigenvalue. Mean-square approximation alone cannot do this.
+
+\paragraph{Proof strategy.}
+Test the eigenvalues at the end of a block by a linear functional, averaged backwards over the unsigned inputs still to come. Each online decision changes its conditional mean by a limited amount. The resulting displacement bound holds for the whole ordered list at once. To attain it we project onto a convex hull of matrices with a prescribed spectrum. We make the correction during the \emph{next} block. This freezes a single direction, so we can bound the operator norm of the remaining noise directly.
+
+\section{Ordered points and a convex program}\label{geometry}
+
+\begin{lemma}\label{heat}
+The flow~\eqref{flow} defines a contraction semigroup on increasing lists and is strict in order at every positive time. It satisfies
+\[
+ |D_t(x)|^2=|x|^2+(1-1/m)t,\quad
+ |D_t(x)-D_s(x)|\le\sqrt{|t-s|},\quad
+ \|D_t(0)\|_\infty\le2\sqrt t .
+\]
+\end{lemma}
+\begin{proof}
+On strict lists $H$ is the normalized gradient of $m^{-2}\sum_{i<j}\log(x_j-x_i)$. Pairing the two contributions of each unordered pair gives $2\ip x{H(x)}=1-1/m$. Thus the trajectory stays bounded on bounded intervals and the increasing log sum rules out collisions. Pairing again gives
+\begin{equation}\label{diss}
+ \ip{x-y}{H(x)-H(y)}\le0 ,
+\end{equation}
+since the reciprocal decreases on positive gaps. Differentiating squared distances gives contraction and hence a unique extension to ties by uniform approximation on compact time intervals. This preserves the semigroup law. For a minimum consecutive gap $g$ after rank $i$, the two direct terms give $2/(mg)$. The other distances are at least the corresponding multiples of $g$, so its derivative is at least
+\[
+ \frac1{mg}\left(2-\sum_{j=1}^{i-1}\frac1{j(j+1)}
+                      -\sum_{j=1}^{m-i-1}\frac1{j(j+1)}\right)
+ \ge\frac{2}{m^2g}.
+\]
+This holds almost everywhere for the minimum. Integrate for $g^2$ before taking limits. For $m=1$ the flow is constant. For sorted $x$ the pairing $\ip x{H(D_t(x))}$ is nonnegative by pairing gaps. Differentiating $|D_t(x)-x|^2$ gives an upper bound of one on the derivative, proving the time estimate by the semigroup law.
+
+For the last assertion let $p$ be the monic polynomial with roots $x_i$. The roots after time $t$ are those of
+\begin{equation}\label{roots}
+ \sum_{j=0}^{\lfloor m/2\rfloor}\frac{(-t/(2m))^j}{j!}\,p^{(2j)} .
+\end{equation}
+Indeed the evolving product satisfies $\partial_t p=-p''/(2m)$ at every simple root by~\eqref{flow}. The degree of the difference is less than $m$, so the identity holds everywhere. Solve it by the finite series and pass to ties. At zero initial data the resulting polynomial is the characteristic polynomial of the tridiagonal matrix with zero diagonal and successive off-diagonals $\sqrt{it/m}$, $1\le i<m$. Expansion by the last row gives leading minors satisfying $p_{i+1}=x p_i-(it/m)p_{i-1}$, agreeing with~\eqref{roots} applied to $x^{i+1}$ with denominator $2m$. The row sums in absolute value are bounded by $2\sqrt t$.
+\end{proof}
+
+Write $x\prec y$ if every sum over the largest $j$ coordinates of $x$ is at most the corresponding sum for $y$, with equality for $j=m$. Equivalently $\ip p x\le\ip p y$ for every increasing $p$, by summation by parts and testing constants of both signs. For such a $p$,
+\begin{equation}\label{pair}
+ \ip p{H(x)}=\frac1{m^2}\sum_{i<j}\frac{p_j-p_i}{x_j-x_i}
+\end{equation}
+is convex on strictly ordered lists.
+
+\begin{lemma}\label{comparison}
+The map $D_t$ preserves $\prec$ and
+\[
+ D_t(\theta x+(1-\theta)y)\prec \theta D_t(x)+(1-\theta)D_t(y)
+ \quad(0\le\theta\le1).
+\]
+\end{lemma}
+\begin{proof}
+The symmetric matrix $J(x)=DH(x)$ has off-diagonal entries $1/(m(x_i-x_j)^2)$ and row sums zero. It is negative semidefinite by the sum of weighted squared differences. The linear evolution with generator $J$ preserves increasing vectors for any continuous strictly ordered background. At an adjacent tie of two entries of such a vector, the upper rank gives more weight to larger values and less to smaller ones, so the derivative of the gap is nonnegative. For a strict first-contact argument add $\varepsilon(1,\ldots,m)$ to the initial data and to the derivative, then send $\varepsilon$ to zero.
+
+Suppose $w$ is continuous from time zero, strict and differentiable at positive times, and $\ip p{\dot w-H(w)}\ge0$ for every increasing $p$. If $x\prec w(0)$, then $v(t)=D_t(x)\prec w(t)$. Indeed, on $[s,t]$, $s>0$, solve $\dot q=-J(v)q$ backwards from any increasing $q(t)=p$. The preceding argument applied in reverse time keeps $q$ increasing and $|q|\le |p|$. By the convex tangent inequality from~\eqref{pair},
+\[
+ \frac{\dd}{\dd r}\ip{q(r)}{w(r)-v(r)}
+ \ge\ip q{H(w)-H(v)-J(v)(w-v)}\ge0 .
+\]
+At $s$ the pairing has nonnegative lower limit as $s\downarrow0$ by continuity, boundedness of $q$ and initial majorization. Taking $w$ first a trajectory and then a convex combination of two trajectories gives both claims, using~\eqref{pair} for the combination.
+\end{proof}
+
+\paragraph{The convex formulation.}
+For increasing $u,y$ the distance from $u$ to the convex hull of permutations of $y$ is
+\begin{equation}\label{support}
+ \delta(u,y)=\max_{p\ \mathrm{increasing},\,|p|\le1}\ip p{u-y}.
+\end{equation}
+The support function of the hull at $p$ is $\ip{\operatorname{sort}p}y$ by rearrangement. Subtracting it from $\ip p u$ and maximizing over the unit ball gives the distance, by testing the unit direction from a nearest point when outside. Sorting the test can only help. This also shows that the increasing lists in the hull are exactly those majorized by $y$.
+
+Replace~\eqref{move} by $\delta(D_h(y_{j-1}),y_j)\le Bh$. These are convex constraints by Lemma~\ref{comparison}. They give the same value. Successively replace each target by a sorted nearest point in its original hull to the free output from the already replaced previous target. A sorted nearest point exists by rearrangement. The new free output is majorized by the old one, so~\eqref{support} still allows the move. The new target is majorized by the old one and costs no more. The original constraints~\eqref{move} give compact feasible sets since $|y_j|\le |y_{j-1}|+\sqrt h+Bh$. Thus the minimum exists. In particular paths can be mixed while averaging their budgets and costs as upper bounds. The free path $D_{jh}(0)$ spends zero and costs at most $2\sqrt a$.
+
+For symmetric matrices use $\ip U V=d^{-1}\tr(UV)$, with norm $|U|=\|U\|_F/\sqrt d$. Write $\lambda U$ for the increasing eigenvalues and $\K(y)$ for the convex hull of the orthogonal orbit of $\operatorname{diag}y$. Then
+\begin{equation}\label{matrix}
+ |\lambda U-\lambda V|\le |U-V|,\qquad
+ \dist(U,\K(y))=\delta(\lambda U,y).
+\end{equation}
+Indeed the trace pairing is maximized by aligned eigenvectors. Squared change-of-basis entries form a doubly stochastic matrix, whose action cannot increase any upper sum since the weights are in $[0,1]$ and sum to the number of selected entries. Expand the square for the first claim and use the support argument for the second. In particular $U\in\K(y)$ exactly when $\lambda U\prec y$.
+
+\begin{lemma}\label{transfer}
+For any particle counts $m,d$,
+\[
+ V(d,K)\le V(m,K)+2\sqrt a\min\{1,(B\sqrt{mh})^{-1}\}.
+\]
+Consequently $\lim_{d\to\infty}V(d,K)=\sup_m V(m,K)$ for fixed $K$.
+\end{lemma}
+\begin{proof}
+View lists as step functions on $(0,1)$. Write $P_m$ for averaging on $m$ equal cells. It contracts the norm and preserves majorization, by integrated upper tails at the cell endpoints. Repetition $I$ to a common finer grid preserves it by linear interpolation. For $M$ divisible by $m$ we have
+\begin{equation}\label{grid}
+ D_t(P_m u)\prec P_mD_t(u),\qquad
+ |D_t(Ix)-I D_t(x)|^2\le t(1/m-1/M),
+\end{equation}
+where $u$ has $M$ entries and $x$ has $m$. For the first assertion test the derivative of the group means against increasing vectors. Interactions inside groups cancel. Between groups Jensen's inequality for reciprocals of positive gaps bounds the derivative below by the force on the means. Use the comparison proof above. For the second assertion differentiate half the squared distance for $t>0$. Across distinct groups the repeated coarse force is exactly the interaction between groups at the repeated positions. The contribution is nonpositive by~\eqref{diss} pair by pair. Inside a group each unordered pair contributes $1/M^2$ because the repeated positions coincide. Count the pairs and integrate from zero.
+
+Take $M=md$. Transfer an $m$-path to $d$ by $P_d I$. The first inequality in~\eqref{grid} bounds each new free output in majorization by the averaged fine output. The second and contraction of averaging put this within $\sqrt{h/m}$ of the averaged coarse output. Hence~\eqref{support} gives budget $Bh+\sqrt{h/m}$, with no cost increase. Mix in the free path in proportion $\sqrt{h/m}/(Bh+\sqrt{h/m})$ to restore the budget. This proves the estimate. Exchange $m,d$ and let $d$ grow to get the asserted limit.
+\end{proof}
+
+\paragraph{Evaluation.}
+For fixed $m,K$ one can grid the bounded lists above. Rounding sorted coordinates to mesh $\eta$ increases each distance by at most $2\eta$ by contraction, and changes the cost by at most $\eta$. Roots in~\eqref{roots} at positive times are simple and can be isolated by bisection using derivative interlacing. The distance in~\eqref{support} can be computed by Euclidean projection onto a polytope with finitely many upper-sum constraints. Allowing an additional tolerance in the distance test causes a bounded error, since a budget excess $\varepsilon$ is removed by mixing in $\varepsilon/(Bh+\varepsilon)$ of the free path. We make no complexity claim in inverse accuracy.
+
+\section{What a sign can change in one block}\label{block}
+
+Put $\Delta=d^{-2}$. An unsigned increment of $X$ has law $\sqrt\Delta\,G$ with $G$ a fresh GOE. In a Frobenius orthonormal basis its underlying matrix $G$ has independent $N(0,2/d)$ coordinates. Write $P_t f(U)=\E f(U+\sqrt t\,G)$, also for vector-valued functions.
+
+\paragraph{Two Gaussian estimates.}
+If $f$ is $L_0$-Lipschitz on standard Gaussian space and $g$ is standard Gaussian, then
+\begin{equation}\label{gauss}
+ \E\exp(\theta(f(g)-\E f(g)))\le\exp(\pi^2 L_0^2\theta^2/8).
+\end{equation}
+Subtract an independent copy by Jensen's inequality. Write the difference as the integral of the derivative along the quarter circle between the copies. At each angle the position and tangent are independent standard Gaussians. Jensen over the angle, followed by the Gaussian moment formula conditional on the position, proves~\eqref{gauss} for smooth functions. Convolution and passage to the limit give the Lipschitz case.
+
+For each $\eta>0$ we also have
+\begin{equation}\label{edge}
+ \Prb(\|G\|_{\op}>2+\eta)\le 2\exp(-c_\eta d).
+\end{equation}
+On the unit sphere compare $v^\top Gv$ to $2g^\top v/\sqrt d$. The first process has increment variance $4(1-(v^\top w)^2)/d$, at most that of the second. To see the resulting expectation comparison, on a finite set take independent copies of the two processes, interpolate with coefficients $\sqrt{1-s},\sqrt s$ and use $\beta^{-1}\log\sum_i e^{\beta x_i}$ for the maximum. Differentiating the expectation and integrating by parts in the Gaussian coordinates gives $\beta/4$ times the expected sum over $i,j$ of the increment variance differences (second minus first) weighted by the products of the two normalized exponential weights. This follows from the Hessian $\beta(\operatorname{diag}p-pp^\top)$ for weights $p$. The derivative is nonnegative. Send $\beta\to\infty$ and then take dense nets, dominated by the Frobenius and Euclidean norms. Thus $\E\lambda_{\max}(G)\le 2\E\|g\|_2/\sqrt d\le2$. Apply~\eqref{gauss} to the largest eigenvalues of $G$ and $-G$ with $L_0=\sqrt{2/d}$.
+
+\begin{lemma}\label{unsigned}
+Uniformly in the starting matrix $U$ and time $t\ge0$,
+\[
+ \E|\lambda(U+\sqrt t\,G)-D_t(\lambda U)|^2\le 2t/d.
+\]
+\end{lemma}
+\begin{proof}
+For a fixed sorted $y$, let $f_y(U)=|\lambda U-y|^2$. By alignment this is a normalized quadratic plus a constant minus the supremum of linear functions. At a simple spectrum $x$ the generator of $P_t$ is
+\[
+ \frac1d\Delta_F f_y
+ =\frac1d\left(\sum_i\partial_{ii}f_y+
+       \sum_{i<j}\frac{\partial_i f_y-\partial_j f_y}{x_i-x_j}\right)
+ =\frac2d+2\ip{x-y}{H(x)}.
+\]
+Here $\Delta_F$ is the ordinary Laplacian in Frobenius coordinates and the partial derivatives on the right act on eigenvalues. In an eigenbasis the off-diagonal direction with two entries $1/\sqrt2$ gives opposite eigenvalue second derivatives $1/(x_i-x_j)$ and $1/(x_j-x_i)$ by the two by two formula.
+
+For $t>0$ the time derivative of $P_t f_y$ is at most the average of this generator. Indeed differentiate the Gaussian density and apply the heat equation to it. Move centered second differences of the density onto $f_y$ before taking limits. Gaussian decay justifies the limit on the density side. On the function side the second differences divided by the squared step are bounded above by those of the quadratic, so reverse Fatou applies. The random spectrum is simple almost surely since the discriminant is a nonzero polynomial. This argument needs no estimate on inverse random gaps at collisions.
+
+Now take $y=D_t(\lambda U)$. The derivative from $y$ adds the expectation of $-2\ip{x-y}{H(y)}$, justified locally for $t>0$ by Gaussian integrability and smoothness of $y$. By~\eqref{diss} the total derivative is at most $2/d$. Integrate from positive time, then pass to zero by continuity.
+\end{proof}
+
+\begin{lemma}\label{blocktest}
+Let $U_i$ be the state $i$ inputs into a block of $\ell$ steps, with $t=\ell\Delta$ in a compact subinterval of $(0,\infty)$. For every $\varepsilon>0$ and all large $d$,
+\begin{equation}\label{blockbound}
+ \Prb\bigl(|\lambda U_\ell-D_t(\lambda U_0)|>Bt+\varepsilon
+          \mid\text{past}\bigr)\le e^{-c d^2}
+\end{equation}
+uniformly in the starting state and the online rule.
+\end{lemma}
+\begin{proof}
+Include the independent seed in the past. For \emph{any} $|p|=1$ set $f_p(U)=\ip p{\lambda U}$ and test at step $i$ with
+\[
+ M_i=P_{(\ell-i)\Delta} f_p(U_i).
+\]
+With $k=\ell-i+1$ inputs left before this step, the two possible next values are $P_{(k-1)\Delta}f_p(U_{i-1}\pm\sqrt\Delta\,G)$. Each has conditional expectation $M_{i-1}$. Whichever is selected, the absolute conditional drift is at most half the conditional expectation of their absolute difference.
+
+Insert a common independent $G'$ for the remaining Gaussian noise and apply Jensen. The two arguments of $f_p$ are the ends of the arc
+\[
+ U_{i-1}+\sqrt{k\Delta}(G'\cos\beta+G\sin\beta),
+ \qquad -\theta_k\le\beta\le\theta_k,\qquad \sin\theta_k=k^{-1/2},
+ \quad 0<\theta_k\le\pi/2 .
+\]
+At each angle the tangent is an independent $\sqrt{k\Delta}$ times a GOE. At a simple spectrum the Frobenius gradient norm of $f_p$ is $\|p\|_2/d=1/\sqrt d$. Hence the expected absolute derivative is
+$\sqrt{k\Delta}\sqrt{2/d}\,d^{-1/2}\sqrt{2/\pi}=B\sqrt{k\Delta}/d$.
+Lipschitz continuity gives absolute continuity on the arc, and Fubini gives simplicity at almost every angle. The drift bound is therefore
+\begin{equation}\label{arc}
+           B\Delta\,\theta_k/\sin\theta_k .
+\end{equation}
+Its sum is $Bt+o(1)$ by Cesàro convergence. The sign rule is the same for every $p$. As the conditional drift is linear in $p$,~\eqref{arc} bounds the norm of the vector drift itself. Equivalently one may first use a countable dense set of tests.
+
+The chosen value need not be Lipschitz. Each candidate separately is $\sqrt{2\Delta}/d$-Lipschitz in standard Gaussian coordinates by~\eqref{matrix}. By~\eqref{gauss}, the selected value has tails about the candidates' common mean bounded by $4\exp(-c u^2d^2/\Delta)$ at deviation $u$. To center at its own mean, subtract a conditionally independent copy by Jensen. The difference is symmetric with tails at most $8\exp(-c' u^2d^2/\Delta)$. Integrating the tails bounds moments of order $2j$ by $8 j!(C\Delta/d^2)^j$. Expand the hyperbolic cosine and use $(2j)!\ge(j!)^2$ and $1+8(e^x-1)\le e^{8x}$ for $x\ge0$. This gives a conditional moment bound $\exp(C'\theta^2\Delta/d^2)$ for the centered increment.
+
+Iterating and optimizing the exponential parameter yields scalar tails $2\exp(-c''u^2d^2/t)$ for the centered sum. A half-net of the normalized sphere has size at most $5^d$ by packing disjoint quarter balls. The vector norm is at most twice the largest absolute test on the net. A union bound thus controls the vector error at every fixed positive tolerance with exceptional probability at most $e^{-c d^2}$. Finally $P_t\lambda(U_0)$ differs from $D_t(\lambda U_0)$ in norm by at most $\sqrt{2t/d}$ by Lemma~\ref{unsigned}. This proves~\eqref{blockbound}.
+\end{proof}
+
+\paragraph{The lower half of Theorem~\ref{main}.}
+Split $n$ into $K$ blocks as equally as possible, $K$ fixed. Each duration tends to $h$. By Lemmas~\ref{heat} and~\ref{blocktest}, except with probability at most $e^{-c d^2}$ the actual block-end spectra satisfy~\eqref{move} with budget $Bh+\varepsilon$, for any fixed $\varepsilon>0$. On success at radius $R$ they have cost at most $R$ for the selected objective. Mixing with the free path would give
+\[
+ V(d,K)\le R+2\sqrt a\,\frac{\varepsilon}{Bh+\varepsilon}.
+\]
+If $R<C(a)$ choose $K$ with $\sup_m V(m,K)>R$, then $\varepsilon$ sufficiently small. Lemma~\ref{transfer} gives a contradiction for all large $d$. The peak includes the block ends, so the same argument covers that cost.
+
+\section{Paying for a move one block later}\label{delay}
+
+For fixed $K$ put $b=a/(K+1)$ and $\rho=\sqrt{b/h}$. Choose $0<\delta_0<\rho$. Take an optimal $d$-particle path at step $h$, mix in proportion $1-\rho+\delta_0$ of the free path and multiply every coordinate by $\rho$. The scaling law $D_{\rho^2 h}(\rho x)=\rho D_h(x)$ follows from~\eqref{flow}. By convexity the resulting targets $y_0=0,\ldots,y_K$ satisfy
+\begin{equation}\label{slack}
+ \delta(D_b(y_{j-1}),y_j)\le\rho(\rho-\delta_0)Bh
+ =Bb-\rho\delta_0 Bh .
+\end{equation}
+The target cost is at most $V(d,K)+2\sqrt a(1-\rho+\delta_0)$.
+
+\paragraph{The online rule.}
+Divide the inputs as equally as possible into $K+1$ blocks numbered $0,\ldots,K$. Block $j$ starts at $X$. Project $X$ in Frobenius distance onto $\K(y_j)$, obtaining $Y$. Set $\ell=|X-Y|$. If $\ell=0$ use plus signs. Otherwise set $V=(X-Y)/\ell$. For the first
+\[
+       N=\min\{\text{block size},\lfloor \ell/(B\Delta)\rfloor\}
+\]
+inputs use $\sigma=-\operatorname{sign}\tr(VW)$, breaking ties arbitrarily. Use plus thereafter. The direction is fixed throughout the block. Block zero uses only plus signs. All targets are fixed in advance and projection onto the compact convex hull is continuous.
+
+\begin{lemma}\label{couple}
+Conditionally on the block start, the states can be coupled to
+\[
+ X-B\Delta\min(i,N)V+Z_i+F_i
+\]
+after $i$ inputs, where $Z_i$ is an unsigned GOE walk, $\max_i\|F_i\|_F=o_{\Prb}(1)$ and $\max_i\|Z_i\|_{\op}\le 2\sqrt b+o_{\Prb}(1)$. For zero distance use $N=0$ and omit the drift.
+\end{lemma}
+\begin{proof}
+On the Frobenius unit axis $V/\sqrt d$ the active rule replaces a centered Gaussian of standard deviation $\sqrt{2\Delta/d}$ by its negative absolute value. Its mean in matrix form is $-B\Delta V$. The perpendicular component, independent and symmetric, has unchanged law after multiplication by the sign and stays independent of the folded coordinate. For $Z$ replace the folded coordinates on active steps by fresh independent original Gaussians. The remaining centered differences in that one axis form a martingale with terminal mean square $O(b/d)$. The $L^2$ maximal inequality bounds their maximum in Frobenius norm by $o_{\Prb}(1)$. Inactive increments can be shared. For each $i$ the unsigned perturbation is distributed as $\sqrt{i\Delta}\,G$. Use~\eqref{edge} and a union bound over $O(d^2)$ steps. These estimates are uniform in the projection.
+\end{proof}
+
+\paragraph{Why the time suffices.}
+Call a correction paid if $\ell$ is at most the block size times $B\Delta$. Block zero is paid. In a paid block the deterministic endpoint is within $B\Delta$ of $Y$ in normalized norm and within $\sqrt d\,B\Delta$ in operator norm. If $j<K$, Lemmas~\ref{unsigned} and~\ref{heat} put the endpoint spectrum within $o_{\Prb}(1)$ in normalized norm of $D_b(\lambda Y)$, using Lemma~\ref{couple} and~\eqref{matrix}. Since $\lambda Y\prec y_j$, Lemma~\ref{comparison} and~\eqref{slack} put this last vector at distance at most $Bb-\rho\delta_0 Bh$ from the next target hull in list space. The next duration tends to $b$, so its correction is paid with probability tending to one. This induction has finitely many steps.
+
+At the end of block $K$ the norm is at most $\|y_K\|_\infty+2\sqrt b+o_{\Prb}(1)$ by the actual matrix decomposition. For the peak, each block starts below the maximum target radius plus $2\sqrt b+o_{\Prb}(1)$. Within the block the deterministic part stays on the segment to $Y$, so the peak is at most the maximum target radius plus $4\sqrt b+o_{\Prb}(1)$. The normalized error in the induction was used only to decide whether a correction fits in time.
+
+Let $W(K)=\sup_m V(m,K)$. Taking $\delta_0$ sufficiently small, we attain every radius above
+\[
+ W(K)+2\sqrt a(1-\rho)+4\sqrt b .
+\]
+By the lower half of Theorem~\ref{main} this expression is at least $C(a)$. It is at most $C(a)+6\sqrt h$, as $1-\rho\le1/\sqrt K$. Letting $K$ grow proves achievability for either cost. Lemma~\ref{transfer} now gives~\eqref{val}. This completes the proof of Theorem~\ref{main}.
+
+\paragraph{Computing the rule.}
+One may use the transferred path of Lemma~\ref{transfer} with a small extra mixture of the free path, so the initial optimization can have size independent of $d$ at fixed accuracy. For projection, fit an increasing vector $v$ by least squares to $u-y$ where $u=\lambda X$. The residual belongs to the polar cone and is orthogonal to $v$, by the projection inequality and scaling. Thus $|v|=\delta(u,y)$. The vector $u-v$ stays sorted. Indeed, within a constant fitted block this is immediate. In each maximal block the residual sums to zero and its prefixes have nonnegative sums, since the fitted block can be moved slightly either way and any prefix slightly down. Across blocks the last residual is nonpositive and the next first residual is nonnegative. Hence $u-v=y+\text{residual}$ is sorted and majorized by $y$. Use it in the eigenbasis of $X$ to obtain $Y$. This describes an implementation in real arithmetic.
+
+\section{Long streams}\label{infty}
+
+Peak monotonicity follows by restricting a policy to an initial part. For the endpoint use a suffix of fixed scaled duration $a$ in a longer stream. Lemma~\ref{blocktest} applies from the arbitrary starting state. For any realized path satisfying the enlarged constraints in the lower proof, reflect every list by reversing and negating, and average the two paths. Reflection commutes with the flow. The convex constraints and terminal cost are preserved as upper bounds. The new initial vector has mean zero, hence majorizes zero. Replacing just this vector by zero can only help the first constraint by Lemma~\ref{comparison}. The lower proof therefore applies to the suffix. This proves monotonicity of $E$ and the lower bound $\sup_a E(a)$ along divergent ratios.
+
+\begin{lemma}\label{motion}
+Suppose a piecewise continuously differentiable, strictly ordered path $x$ starts at a mean-zero list and satisfies $|H(x)-\dot x|\le B$ along each piece. Its terminal radius or maximum radius bounds $V(m,K)$ from above for every $K$ at that horizon.
+\end{lemma}
+\begin{proof}
+Compare $D_s(x(t))$ with $x(t+s)$. By~\eqref{diss}, the derivative of half their squared distance is at most $B$ times the distance. Regularize the distance by adding $\varepsilon$ under its square root, integrate and let $\varepsilon$ decrease to zero. Thus the distance is at most $Bs$. Sample at the mesh times. For the first step use $0\prec x(0)$ and the convex formulation.
+\end{proof}
+A construction for all sufficiently large $m$ suffices for $C(a)$ by Lemma~\ref{transfer}, applied at each fixed $K$.
+
+\paragraph{The sharp peak limit.}
+For every strict list,
+\begin{equation}\label{force}
+ |H(x)|^2=\frac{2}{m^3}\sum_{i<j}(x_i-x_j)^{-2}.
+\end{equation}
+On expansion the mixed terms on three distinct points cancel since the cyclic sum of $1/((u-v)(u-w))$ vanishes. Set $q_i=(2i-1-m)/m$. If $x_i=f(q_i)$ with continuous derivative bounded below by a positive number, then
+\begin{equation}\label{limitforce}
+ |H(x)|^2\longrightarrow
+ \frac{\pi^2}{12}\int_{-1}^1\frac{\dd u}{2 f'(u)^2}.
+\end{equation}
+For each lag $k=j-i$ the mean value theorem gives a Riemann sum with coefficient $1/(2k^2)$. Dominate by a constant times $k^{-2}$ and use $\sum k^{-2}=\pi^2/6$. For $u=Lq$ the finite sum is already at most $\pi^2/(12L^2)=B^2$. Holding $u$ fixed in Lemma~\ref{motion} proves $P(a)\le L$.
+
+For the reverse bound put $p=H(u)$, $c=|p|$, $J=DH(u)$. The entries of $p$ are differences of harmonic sums divided by $2L$, hence increasing, and $c\to B$. Since $Ju=-p$, the tangent inequality for~\eqref{pair} gives
+\[
+ \ip p{H(x)}\ge 2c^2+\ip{Jp}x,\qquad
+ (Jp)_i=-\frac2{m^2}\sum_{j\ne i}(u_i-u_j)^{-3}.
+\]
+The second formula follows by differentiating~\eqref{force} divided by two in normalized coordinates. Opposite terms cancel up to the nearer boundary. Thus $(Jp)_i$ has sign opposite $u_i$ or is zero, with magnitude $O(m/\min(i,m+1-i)^2)$ by the tail of the cubic series. Consequently the average of $|(Jp)_i|(L-|u_i|)$ is $O(\log(m)/m)$. Since $\ip{Jp}u=-c^2$, we obtain
+\[
+      m^{-1}\sum_i |(Jp)_i|\longrightarrow B^2/L .
+\]
+
+Fix $m$ and take minimizing peak paths in~\eqref{move} inside radius $R=P(a)$. During each free step the radius is at most $R+\sqrt{mh}$ by Lemma~\ref{heat}. Integrate the tangent bound, starting just after any collision and taking a limit. At a reset the pairing loses at most $Bch$. Sum over the path, bound the terminal pairing by $cR$ and let $K\to\infty$ to get
+\[
+ cR\ge a\left(2c^2-Rm^{-1}\sum_i |(Jp)_i|-Bc\right).
+\]
+Sending $m\to\infty$ gives
+\begin{equation}\label{peaklimit}
+                 \frac{L}{1+L/(aB)}\le P(a)\le L .
+\end{equation}
+
+\paragraph{Endpoint from an arbitrary long prefix.}
+We prove
+\begin{equation}\label{endpointlimit}
+ (1-1/(Ba))E_\infty\le E(a)\le E_\infty\le L
+\end{equation}
+and the simultaneous divergent-ratio assertion in Theorem~\ref{long}. We already have $E(a)\le P(a)\le L$. Run Frobenius-greedy until a prescribed suffix remains. If $r=|X|$ and $r'$ is the next normalized Frobenius norm, then
+\[
+ \E[(r')^2\mid X]=r^2+\Delta(1+1/d-2Br).
+\]
+Indeed the new square includes the smaller of the two cross terms, with $\E|\tr(XG)|=Br$. Also $r'$ is the minimum of two norms, hence $\sqrt2\Delta$-Lipschitz in standard Gaussian coordinates. For $r\ge0.8$ and large $d$ the tangent bound for the square root gives $\E[r'\mid X]\le r-0.2\Delta$, and below this cutoff the conditional mean is at most $0.81$. Apply~\eqref{gauss} at $\theta=c/\Delta$ for small fixed $c>0$. Above the cutoff the conditional exponential moment is at most $e^{\theta r}$ times $q=\exp(-0.2c+\pi^2c^2/4)<1$. Below it the moment is at most $\exp(0.81\theta+\pi^2c^2/4)$. Iteration bounds the unconditional moment at any deterministic prefix length by
+$1+\exp(0.81\theta+\pi^2c^2/4)/(1-q)$. Thus $\Prb(r>1)=o(1)$ uniformly in that length.
+
+Fix $Ba>1$ and $0<\gamma<1-1/(Ba)$. Use a suffix of duration tending to $a$, with $K+1$ blocks and $b=a/(K+1)$. Choose $K$ large enough that $KbB(1-\gamma)>1$. Scale an optimal $K$-step $d$-path for duration $\gamma^2 Kb$ by $1/\gamma$. Its new step is $b$, budget $\gamma Bb$, and terminal cost at most $E(a)/\gamma$ by monotonicity. Run the rule of Section~\ref{delay} even when the cap binds. For distances $\ell_j$ to the scheduled hull at block starts, we have
+\[
+ \ell_{j+1}\le(\ell_j-Bb)_++\gamma Bb+o_{\Prb}(1).
+\]
+Indeed use the same unsigned noise from Lemma~\ref{couple} for the actual start after deterministic motion and for the projection. Their normalized distance is at most the unpaid part plus rounding and a vanishing error. Apply Lemma~\ref{unsigned} to the projected start and use the target constraint. This argument is uniform even if an eigenvalue of the starting matrix is large.
+
+From $\ell_0\le1$ with high probability, iteration gives
+$\ell_K\le\max\{\gamma Bb,1-KbB(1-\gamma)\}+o_{\Prb}(1)$.
+Both terms in the maximum are strictly below $Bb$. Thus the final block pays in full and the terminal radius is at most $E(a)/\gamma+2\sqrt b+o_{\Prb}(1)$. Let $K$ grow and $\gamma$ increase to $1-1/(Ba)$. The suffix lower bound forces~\eqref{endpointlimit}. Taking $a$ sufficiently large proves achievability above $E_\infty$ for every divergent ratio, completing Theorem~\ref{long}.
+
+\paragraph{Small margins.}
+For either cost in units of $\sqrt n$ the threshold is $C(a)/\sqrt a$. On each bounded positive range of $a$ this is bounded away from zero. Near zero use $V(2,1)\ge\sqrt{a/2}-Ba$ from the free pair, then use monotonicity. For large $a$ it lies between $(C_\infty-\varepsilon)/\sqrt a$ and $C_\infty/\sqrt a$. Thus for any fixed $0<c<C_\infty^2<c'$ and all sufficiently small margins $\kappa$, every fixed $a\le c/\kappa^2$ fails and every fixed $a\ge c'/\kappa^2$ permits success, with the dimension limit first. This proves the coefficient comparison in Section~1 without assuming a unique crossing at fixed margin.
+
+\section{Upper certificates by moving spectra}\label{uppercert}
+
+The endpoint can be reduced by changing shape near the end. Holding a linearly spaced list gives the sharp limiting peak. For a smaller terminal radius we start with more space near the outer ranks, then compress those ranks as time runs out. For example the holding path below starts with outer radius above $0.87$ and finishes below $0.745$.
+
+Let $f,g$ be odd polynomials with positive derivative on $[-1,1]$, joined by linear interpolation in time $\tau>0$. Evaluate each intermediate polynomial on the grid $q$ from Section~\ref{infty}. Write $\mathbb A$ for averaging over one or two independent uniform points on $[-1,1]$, according to the integrand. Define
+\[
+ d_f(u,v)=\frac{f(u)-f(v)}{u-v},\qquad
+ A_f=\frac{\pi^2}{12}\mathbb A\frac{1}{f'(u)^2}
+\]
+using $f'$ on the diagonal.
+
+\begin{proposition}\label{speed}
+An upper bound on the limsup, as $m\to\infty$, of the maximum squared cost $|H(x)-\dot x|^2$ along this segment is
+\begin{equation}\label{segment}
+ \max(A_f,A_g)+\frac{\mathbb A(g-f)^2}{\tau^2}
+                    +\frac{\mathbb A(d_f/d_g)-1}{\tau}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The force square is convex along the segment by~\eqref{force} and its endpoint values converge by~\eqref{limitforce}. The velocity $v$ is constant and its squared norm converges to the middle term. By~\eqref{diss}, $\ip{H(x)}v$ is smallest at the right end. There the cross term $-2\ip{H(x)}v$ is the sum over ordered unequal pairs of $(d_f/d_g-1)/(m^2\tau)$ by~\eqref{pair}, which also holds for unsorted tests. The integrand is continuous and the diagonal has vanishing weight.
+\end{proof}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{lrrrcl}
+\hline
+File stem & Duration & Pieces & Degree & Radius at most & Objective\\ \hline
+\texttt{one} & $1$ & 74 & 11 & $0.729881$ & end\\
+\texttt{bridge} & $23/20$ & 78 & 11 & $0.735411$ & end\\
+\texttt{hold} & $0.68$ & 84 & 13 & $0.744629$ & end, all $a$\\
+\texttt{peak1} & $1$ & 56 & 9 & $0.750162$ & peak\\
+\texttt{peak15} & $3/2$ & 58 & 9 & $0.774012$ & peak\\
+\texttt{peak225} & $9/4$ & 60 & 9 & $0.788457$ & peak\\ \hline
+\end{tabular}
+\end{center}
+
+Each row of each file in \texttt{certificates/} gives time followed by the coefficients of $u,u^3,\ldots$, all in units of $10^{-14}$. Every segment bound is below $1.27323<4/\pi$. The first $A_f$ in \texttt{hold} is also below this budget, so one may wait at that shape before starting or use just a suffix. The initial mean is always zero by symmetry. Strict slack and finitely many knots give the hypotheses of Lemma~\ref{motion} for all sufficiently large $m$. For peak take the largest knot value at 1, since the shapes are odd, increasing and interpolated linearly.
+
+\paragraph{How to check the integrals.}
+We give details so the certificate does not depend on a library for quadrature. The speed integral uses polynomial moments $\mathbb A u^{2j}=1/(2j+1)$. For the other two integrals put $\rho=23/20$. On the filled ellipse with boundary $z=(w+w^{-1})/2$, $|w|=\rho$, every knot satisfies
+\begin{equation}\label{ellipse}
+                    \Re f'(z)>1/20,\qquad |f'(z)|<6 .
+\end{equation}
+To test this, expand $f'((w+w^{-1})/2)$ as $c_0+\sum_{k>0}c_k(w^k+w^{-k})$ by the binomial theorem. For the absolute bound sum absolute coefficients weighted by the corresponding powers of $\rho$. For the lower bound subtract $1/20$ from the real part on the boundary. This is a polynomial in $\cos(\arg w)$ with terms $c_k(\rho^k+\rho^{-k})T_k$ for $k>0$, where $T_k(\cos t)=\cos(kt)$. It is even. Check positivity on $[0,1]$ by Bernstein coefficients. For power coefficients $a_j$ up to degree $n$ these are $\sum_{j\le i}a_j\binom{i}{j}/\binom{n}{j}$, by expanding in the basis $\binom ni x^i(1-x)^{n-i}$. Subdivide at midpoints by repeated adjacent averages until the coefficients are positive. The two outer edges of this triangle give the coefficients on the two halves by the binomial theorem. The minimum principle and maximum modulus give~\eqref{ellipse} throughout the ellipse.
+
+Divided differences obey the same bounds by integrating the derivative on a segment. Hence $1/(f')^2$ and $d_f/d_g$ are holomorphic in each variable separately with absolute bounds 400 and 120. Use the positive symmetric rule in \texttt{rule.txt}, giving the 72 positive nodes and their individual weights in units of $10^{-24}$. Check total weight one. Let $\delta_j$ be the absolute error for $T_j$, evaluated by the recurrence $T_{j+1}=2uT_j-T_{j-1}$ with $T_0=1,T_1=u$. Its uniform mean is zero for odd $j$ and $1/(1-j^2)$ for even $j$ by cosine substitution. The exact check is
+\[
+       2\sum_{j=1}^{284}\delta_j+\frac{4\rho^{-284}}{\rho-1}
+                          <2\cdot10^{-16}.
+\]
+This bounds the error per unit function bound. Indeed the Chebyshev coefficients of positive degree are bounded by $2\rho^{-j}$ for unit bound by the Laurent coefficient formula, and $\delta_j\le2$. For the square telescope one variable at a time, doubling the allowance.
+
+Floor values and derivatives at scale $10^{24}$. For ratios of positive differences add one unit to the numerator and subtract one from the denominator, checking positivity. On the diagonal use an upper numerator derivative and lower denominator derivative. For inverse squares use the lower derivative. Round quotients upwards. The remaining operations are rational. We use $3.1415926<\pi<3.1415927$, certified by successive alternating sums for $16\arctan(1/5)-4\arctan(1/239)=\pi$ (tangent addition).
+
+\paragraph{When greedy loses.}
+The terminal optimum is strictly better than greedy for $a\ge0.40$, and the peak optimum is strictly better for $a\ge0.58$. In~\eqref{greedy} put $u=2G/\sqrt\pi$. Integrating gives $a=(\pi/8)\sum_{j\ge2}u^j/j$. At $u=0.841,0.907$ this is less than $0.40,0.58$ respectively, while $G$ exceeds $0.744629,0.803719$ respectively. Sum through 100 and bound the tail by $u^{101}/(101(1-u))$. For the second comparison use $L<0.803719$ and the fact that greedy's peak includes its endpoint.
+
+\section{Lower certificates by linear tests}\label{lowercert}
+
+We give the full inequality used by the verifier. A test can put more weight on the outer ranks near the terminal time. For peak we may charge the radius throughout the path. We specify the test by straight segments and pay explicitly for its error in a linear equation.
+
+\paragraph{Reflection and prices.}
+Use $2m$ particles in~\eqref{move}. Between resets let the list $v$ evolve freely and define
+\[
+ X_i=(v_{m+i}-v_{m+1-i})/2,\qquad 1\le i\le m .
+\]
+Here $X$ denotes a vector. The normalized norm of $v$ up to time $a\le3$ is at most $\sqrt a+Ba<6$. Indeed free motion takes a radius $r$ to at most $\sqrt{r^2+h}$ in time $h$, a 1-Lipschitz function of $r$, and the reset adds at most $Bh$. Induct against the free bound $\sqrt t$. Thus $\|X\|_2\le6\sqrt m$.
+
+For an increasing nonnegative vector $w$ test with $w\cdot X$, the normalized pairing with the odd extension of $mw$. Sum over vectors $l=e_i-e_j,e_i+e_j$ for $i>j$, and $2e_i$ with half weight, writing $\sum^*$ for this convention. Between resets
+\begin{equation}\label{odd}
+          w\cdot\dot X\ \ge\ \frac1{2m}\sum_l^*\frac{l\cdot w}{l\cdot X}.
+\end{equation}
+Indeed average $v$ with its reversed negative. Both give the same force pairing before averaging, and the pairing is convex by~\eqref{pair}. The positive half of the averaged list is $X$. Grouping ranks in its force gives~\eqref{odd}, including the single opposite rank for each $i$.
+
+Read a finite table of rows in \emph{backwards} time. For end start from $e_m$, corresponding to a terminal price of one. For peak start from zero and assign nonnegative prices $b$ to rows with sum one. On each row of duration $t$ let $w$ vary linearly from $x$ to $z$ backwards, matching the neighboring tests. Require all its endpoints increasing and nonnegative. Write $b=0$ for every end row after the terminal price. For any positive strictly increasing reference $y$ put
+\[
+ A_l=l\cdot x,\quad D_l=l\cdot z,\quad g_l=l\cdot y,\quad
+ F_l=\frac{A_l+D_l}{2g_l^2},\qquad
+ r=z-x-be_m+\frac{t}{2m}\sum_l^* F_l l.
+\]
+Define the gain, read as zero when $A_l+D_l=0$, by
+\[
+ J_l=\frac{A_l+D_l}{g_l}
+       \left(1-\frac{(A_l-D_l)^2}{16(A_l+D_l)^2}\right).
+\]
+
+\begin{proposition}\label{lowerw}
+For rational durations of sum $a\le3$ and $m\le324$ the selected threshold is at least the sum over rows of
+\begin{equation}\label{row}
+ \underbrace{\frac{t}{2m}\sum_l^* J_l}_{G}
+ -\underbrace{1.12838\,t\sqrt{\frac m3
+        (\|x\|_2^2+x\cdot z+\|z\|_2^2)}}_{C}
+ -108\|r\|_1 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+In forward time $\dot w=(x-z)/t$, hence the derivative of $w\cdot X$ includes $-bX_m/t-r\cdot X/t$ and the positive term $(2m)^{-1}\sum_l^* F_l(l\cdot X)$. Pair the latter with~\eqref{odd}. By AM--GM, before the common factor each pair contributes at least $2\sqrt{(l\cdot w)F_l}$. Its average on the row is at least $J_l$. In fact, for $|u|\le1$,
+\[
+ \frac12\int_{-1}^1 \sqrt{1+us}\,\dd s\ \ge\ 1-u^2/16.
+\]
+For $|u|<1$ expand by the binomial series. All even coefficients after the constant are negative. The loss is at most $u^2$ times the loss at 1 by monotone convergence of the loss series and continuity of the integral. At 1 the loss is $1-2\sqrt2/3<1/16$. Take $u=(A_l-D_l)/(A_l+D_l)$. The residual costs at most $6\sqrt m\|r\|_1\le108\|r\|_1$ after integration.
+
+Take optimal paths in~\eqref{move} with mesh $h=a/K$ dividing every duration. Integrate on free pieces starting just after any initial ties and pass to the boundary by continuity. At each reset, including the last, the loss is at most $Bh\sqrt m\,\|w\|_2$ by Cauchy--Schwarz. Send $K$ to infinity through common multiples. This bound sums to a Riemann integral, at most the sum of the $C$ terms by the root mean square bound for the linear interpolation and $B<1.12838$. Initially $X=0$. For end the terminal pairing is bounded above by the terminal cost. For peak the terminal pairing vanishes and the integrated prices cost at most the peak plus $\sqrt{2mh}$ by Lemma~\ref{heat}, since the peak in the game is charged only at resets. The latter error vanishes. Every game value is at most the corresponding threshold. This proves~\eqref{row}.
+\end{proof}
+The bound concerns the supremum over $K$. At a fixed $K$ the value $V(2m,K)$ can be slightly smaller, since the cost is read just after a reset.
+
+\paragraph{Reusing a test.}
+For each row independently replace $(t,y)$ by $(s^2t,sy)$ with $s>0$ rational. The residual is unchanged and the contribution becomes $sG-s^2 C-108\|r\|_1$. A total duration at most the desired horizon suffices by monotonicity. For a fixed table this lower expression is concave in the squared factors. Thus two feasible lists give the entire chord between their lower bounds by interpolating squared factors. For irrational factors approximate the square roots from below by rationals. This proves the lower interpolation used in Figure~\ref{fig}.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrl}
+\hline
+File stem & $m$ & Rows & Original $a$ & Original bound & Figure range\\ \hline
+\texttt{p100} &240&64&1&0.736664&peak, $[1,1.15]$\\
+\texttt{p115} &216&64&1.15&0.745642&peak, $[1.15,1.5]$\\
+\texttt{p200} &224&64&2&0.775382&peak, $[1.5,3]$\\
+\texttt{e300} &288&68&3&0.738991&end, $[1,3]$\\ \hline
+\end{tabular}
+\end{center}
+
+\paragraph{Exact arithmetic.}
+Set $T=10^{12},Q=10^{14},Y=10^{13}$. Each row gives the integers $Tt,Qb$, then $Yy,Qz$. The end atom is stored as the first price and added to the starting test. Floor $QJ_l$ for a lower estimate. For the half-weight diagonal the gain is unchanged by halving all three arguments $A_l,D_l,g_l$. Floor each $2Q F_l$ in the divergence. The diagonal half weight cancels the factor two in $l$. Each coordinate then has less than $2m$ units of uncertainty. At scale $4mTQ$ the residual cost uses the sum of absolute computed coordinates with $2m(Tt)$ added per coordinate, multiplied by 108. For the RMS term round the square root up at scale $Q$ by adding one to the integer square root of the floored square.
+
+The script \texttt{verify.py} chooses rational $s$ by rounding down $G/(2(C+\lambda t))$ to multiples of $10^{-9}$, using the rounded lower gain and upper charge. It bisects over nonnegative multiples of $10^{-9}$ for $\lambda$ and checks the resulting total duration and positivity directly. Only feasibility is needed. At both changes of table the shared height is checked with both tests. These calculations prove Theorem~\ref{numbers}.
+
+\paragraph{Scope and verification.}
+The formula leaves open whether the two thresholds differ for all smaller positive ratios and whether $E_\infty$ admits a simpler expression. This paper treats GOE inputs only. The probability and analysis arguments are by hand. Lean checks durations, budgets, radii and lower totals from row summaries. It does not check the raw data, the integrals or the reduction from the matrix problem. The Python verifier computes these summaries from the raw data, checks their match to the Lean input and verifies all numerical inequalities independently of Lean.
+
+\paragraph{Authorship.}
+OpenAI's GPT-6.3 Astra found and wrote the proofs. Anthropic's Claude Opus 5.6 checked the original Gaussian proofs line by line. The new numerical witnesses, their verification and the extension of the separation to ratio one were developed after that reading. A later Claude Opus 5.6 run read this manuscript once and recomputed the witness bounds with its own programs. Sri Nesan ran the project and takes responsibility. No mathematician has refereed the paper.
+
+\begin{thebibliography}{99}
+\bibitem{CE} August Y. Chen and Ahmed El Alaoui.
+\emph{Free-Probabilistic State Evolution and Random Matrix Discrepancy}.
+\href{https://arxiv.org/abs/2609.11836v2}{arXiv:2609.11836v2}, 3 November 2026.
+\bibitem{F} Christian Fiedler, Joe Jackson, Daniel Lacker and Jonathan Niles-Weed.
+\emph{The Mean-Field Limit of Online Stochastic Vector Balancing}.
+\href{https://arxiv.org/abs/2605.14149v1}{arXiv:2605.14149v1}, 13 May 2026.
+\bibitem{JL} Sunghyeon Jo and Taekyun Lee.
+\emph{Exact Universality of Online Discrepancy}.
+\href{https://arxiv.org/abs/2610.00103v1}{arXiv:2610.00103v1}, 8 September 2026.
+\bibitem{KL} Eren C. K{\i}z{\i}lda\u{g} and Shuangping Li.
+\emph{Stable and Online Algorithms for Random Matrix Discrepancy}.
+\href{https://arxiv.org/abs/2610.01591v1}{arXiv:2610.01591v1}, 1 October 2026.
+\bibitem{KZ} Dmitriy Kunisky and Peiyuan Zhang.
+\emph{Average-Case Matrix Discrepancy: Asymptotics and Online Algorithms}.
+\href{https://arxiv.org/abs/2307.10055v2}{arXiv:2307.10055v2}, 19 July 2024.
+\bibitem{M} Antoine Maillard.
+\emph{Average-case matrix discrepancy: satisfiability bounds}.
+\href{https://arxiv.org/abs/2410.17887v3}{arXiv:2410.17887v3}, 13 October 2025.
+\end{thebibliography}
+\end{document}
